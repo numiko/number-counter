@@ -27,3 +27,6 @@ coverage/*
 
 # Ignore test reports
 reports/
+
+# TypeScript build info
+tsconfig.tsbuildinfo
