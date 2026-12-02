@@ -24,7 +24,6 @@
     "test:coverage": "vitest --coverage",
     "test:ci": "vitest --run --reporter junit --outputFile ./reports/results.xml --coverage.enabled --coverage.include lib --coverage.reporter=html --coverage.reportsDirectory ./reports/",
     "generate-docs": "typedoc lib/NumberCounter.ts",
-    "deploy-docs": "netlify deploy --dir=docs --alias=v$(node -p \"require('./package.json').version\")",
     "release": "release-it"
   },
   "main": "./dist/NumberCounter.umd.js",
@@ -49,7 +48,6 @@
     "eslint": "^10.15.0",
     "globals": "^17.10.0",
     "happy-dom": "^21.0.4",
-    "netlify-cli": "^27.16.2",
     "release-it": "^21.0.2",
     "typedoc": "^0.28.20",
     "typedoc-plugin-mdn-links": "^5.0.10",
@@ -89,8 +87,7 @@
       ],
       "after:bump": [
         "npm run generate-docs",
-        "npm run build",
-        "npm run deploy-docs"
+        "npm run build"
       ]
     }
   }
